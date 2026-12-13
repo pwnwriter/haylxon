@@ -15,6 +15,8 @@ categories = ["command-line-utilities", "web-programming", "network-programming"
 
 [dependencies]
 async-trait = "0.1"
+# Chromiumoxide's CDP WebSocket needs TLS separately from reqwest.
+async-tungstenite = { version = "0.25.1", default-features = false, features = ["tokio-rustls-webpki-roots"] }
 chromiumoxide = {  version = "0.6.0", features = ["tokio-runtime"], default-features = false }
 reqwest = { version = "0.12.5", default-features = false, features = ["rustls-tls", "trust-dns", "socks"] }
 clap = { version = "4.5.8", features = ["derive", "string"] }

@@ -105,19 +105,23 @@ cat urls.txt | hxn -b $(which brave) --stdin
 
 Connect to an already-running Chromium instance instead of launching one locally.
 
+For a Chromium instance on the same machine, start Chrome with a separate test profile and enable its debugging port:
+
 ```bash
-# On the remote machine
-chromium --headless --remote-debugging-port=9223 --no-sandbox
+chromium --headless --remote-debugging-port=9223 --user-data-dir="$(mktemp -d)"
 
-# Chrome often ignores --remote-debugging-address=0.0.0.0, so expose it with socat
-socat TCP-LISTEN:9223,fork,reuseaddr,bind=0.0.0.0 TCP:127.0.0.1:9223 &
-
-# Auto-discover the WebSocket endpoint (recommended)
-hxn --remote-host 192.168.1.42:9223 -f urls.txt
-
-# Or pass the WebSocket URL directly
-hxn --remote-url ws://192.168.1.42:9223/devtools/browser/<uuid> -u https://example.com
+# Auto-discover the browser WebSocket.
+hxn --remote-host 127.0.0.1:9223 -f urls.txt
 ```
+
+For a hosted browser, pass its complete browser-level `wss://` URL, including any required query parameters:
+
+```bash
+hxn --remote-url "$BROWSER_CDP_URL" -u https://example.com
+```
+
+For example, [Cloudbrowser's connection guide](https://cloudbrowser.tv/docs/connections) shows where to obtain a browser-level WebSocket URL. Keep credential-bearing URLs out of source control and shared logs. The screenshot target must be reachable from the browser.
+
 </details>
 
 <details> <summary><b>Tab pooling</b></summary>

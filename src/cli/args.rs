@@ -29,7 +29,7 @@ pub struct Cli {
     #[arg(short, long, default_value = "/usr/bin/chrome", conflicts_with_all = ["remote_url", "remote_host"])]
     pub binary_path: String,
 
-    /// Connect to a remote browser via WebSocket URL
+    /// Connect to a remote browser via ws:// or wss://
     /// e.g. ws://10.0.0.5:9222/devtools/browser/<uuid>
     #[arg(long, conflicts_with_all = ["binary_path", "remote_host"])]
     pub remote_url: Option<String>,

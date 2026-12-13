@@ -1,11 +1,10 @@
 use super::BrowserProvider;
 use chromiumoxide::browser::Browser;
 use futures::StreamExt;
-use miette::IntoDiagnostic;
 use std::sync::Arc;
 
 pub struct RemoteBrowser {
-    /// WebSocket URL (`ws://...`) or HTTP URL (`http://host:port`).
+    /// Browser WebSocket URL (`ws://` or `wss://`) or HTTP discovery URL.
     /// `chromiumoxide` handles both — if given an HTTP URL it auto-discovers
     /// the WebSocket endpoint via `/json/version`.
     url: String,
@@ -33,10 +32,7 @@ impl BrowserProvider for RemoteBrowser {
     async fn connect(&self) -> miette::Result<Arc<Browser>> {
         let (browser, mut handler) = Browser::connect(&self.url)
             .await
-            .into_diagnostic()
-            .map_err(|e| {
-                miette::miette!("Failed to connect to remote browser at {}: {e}", self.url)
-            })?;
+            .map_err(|error| miette::miette!("Failed to connect to the remote browser: {error}"))?;
         tokio::task::spawn(async move { while handler.next().await.is_some() {} });
         Ok(Arc::new(browser))
     }
