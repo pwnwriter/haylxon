@@ -115,19 +115,23 @@
 
         <div class="tab-content" id="tab-remote">
             <div class="code-block">
-                <div class="code-header">Start headless Chrome on the remote machine</div>
-                <pre><code><span class="t-prompt">$</span> chromium --headless --remote-debugging-port=9223 --no-sandbox
-<span class="t-muted"># expose the port if Chrome only binds to localhost</span>
-<span class="t-prompt">$</span> socat TCP-LISTEN:9223,fork,reuseaddr,bind=0.0.0.0 TCP:127.0.0.1:9223 &</code></pre>
+                <div class="code-header">Start a local headless Chrome with a test profile</div>
+                <pre><code><span class="t-prompt">$</span> chromium --headless --remote-debugging-port=9223 --user-data-dir="$(mktemp -d)"</code></pre>
             </div>
             <div class="code-block">
-                <div class="code-header">Connect via auto-discovery</div>
-                <pre><code><span class="t-prompt">$</span> hxn --remote-host 192.168.1.42:9223 -f urls.txt</code></pre>
+                <div class="code-header">Discover the endpoint on loopback</div>
+                <pre><code><span class="t-prompt">$</span> hxn --remote-host 127.0.0.1:9223 -f urls.txt</code></pre>
             </div>
+            <p class="remote-note">Keep an unauthenticated debugging port on loopback.</p>
             <div class="code-block">
-                <div class="code-header">Connect via WebSocket URL</div>
-                <pre><code><span class="t-prompt">$</span> hxn --remote-url ws://192.168.1.42:9223/devtools/browser/&lt;uuid&gt; -u https://example.com</code></pre>
+                <div class="code-header">Connect to a hosted browser over WSS</div>
+                <pre><code><span class="t-prompt">$</span> hxn --remote-url "$BROWSER_CDP_URL" -u https://example.com</code></pre>
             </div>
+            <p class="remote-note">Use a build that includes WSS support. The v1.2.1 binary accepts plain WS.
+                Pass the complete browser-level URL, including any required query parameters.
+                <a href="https://cloudbrowser.tv/docs/connections">Cloudbrowser's connection guide</a>
+                shows where to copy this URL for a hosted desktop. Store it outside source control, keep it
+                out of logs, and make sure the screenshot URL is reachable from the remote browser.</p>
         </div>
 
         <div class="tab-content" id="tab-bulk">

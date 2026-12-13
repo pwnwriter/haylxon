@@ -318,6 +318,19 @@ section {
     line-height: 1.7;
 }
 
+.remote-note {
+    color: var(--subtle);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0.75rem 0 1rem;
+}
+
+.remote-note a {
+    color: var(--pine);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 /* benchmark */
 
 .benchmark {
